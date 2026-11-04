@@ -2,7 +2,7 @@
   description = "Home Manager configuration of snake575";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     systems.url = "github:nix-systems/triplet";
     home-manager = {
       url = "github:nix-community/home-manager";
