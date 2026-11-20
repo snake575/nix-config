@@ -70,5 +70,5 @@
   };
 
   # https://nix-community.github.io/home-manager/usage/upgrading.html
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 }
