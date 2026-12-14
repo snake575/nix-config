@@ -1,5 +1,11 @@
 # Nix configurations
 
+**Trusted personal machines only.** Switching any profile sets Codex to
+`approval_policy = "never"` and `sandbox_mode = "danger-full-access"`.
+Codex can run commands without prompts or sandbox isolation. Review
+[the managed settings](home/apps/codex.nix) and back up your writable
+configuration before switching.
+
 ## Setup
 
 Install Nix (standalone mode) with [nix-installer](https://github.com/DeterminateSystems/nix-installer)
@@ -37,6 +43,19 @@ infocmp -x | ssh YOUR-SERVER -- tic -x -
 ```
 
 ## Host notes
+
+Use the matching output explicitly for the first switch. The generic Linux
+fallback remains available as `snake575`.
+
+| Host | Output |
+| --- | --- |
+| WSL | `snake575@NOMAD-X670` |
+| Headless Ubuntu | `snake575@nomad-lab` |
+| Apple Silicon | `snake575@NOMAD-MacBook` |
+
+See [development tools](docs/development-tools.md) for native installers,
+browser setup, verification and rollback.
+
 
 - [WSL on NOMAD-X670](docs/wsl.md): host integration decisions and dependencies.
 - [Ubuntu development VM on Unraid](docs/unraid-vdo-vm.md): draft XFS-on-VDO

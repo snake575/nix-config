@@ -35,6 +35,13 @@
           pkgs = pkgsFor.x86_64-linux;
           modules = [ ./home/linux.nix ];
         };
+        "snake575@nomad-lab" = lib.homeManagerConfiguration {
+          pkgs = pkgsFor.x86_64-linux;
+          modules = [
+            ./home/linux.nix
+            ./home/lab.nix
+          ];
+        };
         "snake575@NOMAD-X670" = lib.homeManagerConfiguration {
           pkgs = pkgsFor.x86_64-linux;
           modules = [ ./home/wsl.nix ];

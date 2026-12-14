@@ -7,7 +7,7 @@
 
 {
   imports = [
-    # ./apps/bash.nix
+    ./apps/codex.nix
     ./apps/zsh.nix
     ./apps/git.nix
     ./apps/gh.nix
@@ -21,6 +21,7 @@
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
+  home.file.".local/bin/dev-doctor".source = ../scripts/dev-doctor;
 
   programs.pnpm = {
     enable = true;

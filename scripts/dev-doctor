@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Read-only checks for the current shell. Never dump the environment or client files."""
+
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tomllib
+
+home = Path.home()
+errors = []
+
+
+def report(label, ok, detail="", optional=False):
+    state = "ok" if ok else "warn" if optional else "fail"
+    if state == "fail":
+        errors.append(label)
+    print(f"{state:4}  {label} {detail}".rstrip())
+
+
+for tool in ("nix", "home-manager", "bun", "codex", "claude", "sentry", "agent-browser"):
+    binary = shutil.which(tool)
+    if not binary:
+        report(tool, False, "missing")
+        continue
+    try:
+        result = subprocess.run([binary, "--version"], capture_output=True,
+                                text=True, timeout=10, stdin=subprocess.DEVNULL)
+        version = result.stdout.splitlines()
+        report(tool, result.returncode == 0, f"{binary} {version[0] if version else ''}")
+    except (OSError, subprocess.TimeoutExpired):
+        report(tool, False, "version check failed")
+    paths = {Path(p).resolve() for d in os.get_exec_path() if (p := shutil.which(tool, path=d))}
+    if len(paths) > 1:
+        report(tool, False, "multiple executables on PATH", optional=True)
+
+report("Sentry completion", (home / ".local/share/zsh/site-functions/_sentry").is_file(),
+       optional=True)
+for label, name, parser in (("Codex", ".codex/config.toml", tomllib),
+                            ("Claude", ".claude/settings.json", json)):
+    file = home / name
+    if not file.exists():
+        report(label, False, "no user settings", optional=True)
+        continue
+    try:
+        report(label, isinstance(parser.loads(file.read_text()), dict), "settings format")
+    except (OSError, ValueError):
+        report(label, False, "unreadable or invalid settings")
+
+browser = os.getenv("AGENT_BROWSER_EXECUTABLE_PATH")
+if browser:
+    report("Browser override", os.access(browser, os.X_OK) and Path(browser).is_file())
+else:
+    report("Browser auto-detection", (home / ".agent-browser/browsers").is_dir()
+           or bool(shutil.which("google-chrome")), "cache or executable hint only", optional=True)
+
+skills = home / ".agents/skills"
+names = [p.parent.name for p in skills.glob("*/SKILL.md")]
+linked = sum((home / ".claude/skills" / name).is_symlink()
+             and (home / ".claude/skills" / name).resolve() == (skills / name).resolve()
+             for name in names)
+report("Claude links", bool(names) and linked == len(names), f"{linked}/{len(names)}", optional=True)
+sys.exit(bool(errors))

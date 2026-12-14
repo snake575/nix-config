@@ -5,12 +5,11 @@ home directories, projects, and caches all use one XFS root on an LVM-managed
 VDO pool. EFI and `/boot` remain ordinary partitions. Home Manager supplies the
 user environment after Ubuntu is installed.
 
-**Status: draft recipe; first-machine installation and cold boot recorded.**
-The [validation record](unraid-vdo-validation.md) documents successful installation,
-installed-system checks, and a cold boot from disk with the ISO still attached.
-An ISO-detached boot, a representative project workload, and a fresh installation
-using the reusable bootstrap remain unvalidated. Complete the remaining acceptance
-checks in that record before treating this as the standard VM template.
+**Draft.** Installation, installed-system checks and a cold boot from disk
+succeeded with the ISO attached. Before adopting this as a template, confirm
+a boot without the ISO, run a representative development workload, and
+repeat the bootstrap on a fresh VM. The expansion procedure still needs
+validation. Verify host memory headroom and backups before migration.
 
 This recipe targets **Ubuntu Server 26.04, UEFI, and a blank VirtIO disk**.
 Keep that compatibility restriction until another release or layout has been tested.

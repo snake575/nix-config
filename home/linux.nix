@@ -1,11 +1,11 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [ ./default.nix ];
 
   targets.genericLinux.enable = true;
-  # This VM is permanently headless, so it does not need host GPU driver integration.
-  targets.genericLinux.gpu.enable = false;
+  # Leave host driver integration opt-in for the Linux fallback.
+  targets.genericLinux.gpu.enable = lib.mkDefault false;
 
   home.packages = with pkgs; [
     # Codex sandboxing on Linux and WSL2 needs bwrap available on PATH.

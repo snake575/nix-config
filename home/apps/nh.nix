@@ -4,9 +4,9 @@
   # nh: nix helper CLI
   programs.nh = {
     enable = true;
-    # Disable auto-clean until upstream gives nh-clean.service a Nix-aware PATH.
+    # Linux nh-clean.service still lacks a Nix-aware PATH.
     clean.enable = false;
-    # launchd passes a string as one argument; use a list.
+    # Pass each argument explicitly on both systemd and launchd.
     clean.extraArgs = [
       "--keep-since"
       "7d"
