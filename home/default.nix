@@ -21,7 +21,9 @@
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
-  home.file.".local/bin/dev-doctor".source = ../scripts/dev-doctor;
+  home.file.".local/bin/dev-doctor".source = pkgs.writeShellScript "dev-doctor" ''
+    exec ${lib.getExe pkgs.python3} ${../scripts/dev-doctor} "$@"
+  '';
 
   programs.pnpm = {
     enable = true;
