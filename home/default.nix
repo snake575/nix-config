@@ -41,7 +41,7 @@
     dnsutils
 
     # Development
-    nodejs # follow the Nixpkgs default; projects pin their own runtimes
+    nodejs_26
     python3
     go
     libpqxx
