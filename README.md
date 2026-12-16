@@ -80,3 +80,11 @@ switching; projects that need specific versions should pin them in their own she
 Apply the checked configuration with `home-manager switch --flake .`.
 Keep `home.stateVersion` unchanged unless deliberately migrating the compatibility
 defaults described in the Home Manager release notes.
+
+## Store cleanup
+
+Home Manager schedules a weekly cleanup through systemd on Linux and launchd on
+macOS. Run `nix-clean --dry` to preview the same [retention policy](home/apps/nh.nix)
+or `nix-clean` to run it immediately. Each user profile keeps at least three
+generations and everything from the last seven days. Project and direnv roots
+stay in place. Nix garbage collection then removes unreachable store paths.

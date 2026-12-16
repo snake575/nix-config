@@ -68,10 +68,6 @@
     "$HOME/.local/bin" # user-local binaries (e.g. Claude Code installer)
   ];
 
-  home.shellAliases = {
-    nix-clean = "nix-collect-garbage -d";
-  };
-
   # https://nix-community.github.io/home-manager/usage/upgrading.html
   home.stateVersion = "26.11";
 }
