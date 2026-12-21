@@ -60,6 +60,8 @@ browser setup, verification and rollback.
 - [WSL on NOMAD-X670](docs/wsl.md): host integration decisions and dependencies.
 - [Ubuntu development VM on Unraid](docs/unraid-vdo-vm.md): draft XFS-on-VDO
   provisioning and recovery runbook, applied before Home Manager setup.
+- [Git commit signing on nomad-lab](docs/nomad-lab-git-signing.md): the
+  isolated signer that lets unattended agents sign without holding a key.
 
 ## Updating
 

@@ -1,6 +1,8 @@
 { ... }:
 
 {
+  imports = [ ./lab-git-signing.nix ];
+
   # The VM is headless. Ubuntu's Chrome profile allows sandboxed user namespaces.
   targets.genericLinux.gpu.enable = false;
   home.sessionVariables.AGENT_BROWSER_EXECUTABLE_PATH = "/usr/bin/google-chrome";

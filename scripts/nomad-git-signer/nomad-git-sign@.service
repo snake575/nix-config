@@ -1,0 +1,41 @@
+[Unit]
+Description=Sign one Git payload with the nomad-lab signing key
+Documentation=https://github.com/snake575/nix-config/blob/main/docs/nomad-lab-git-signing.md
+
+[Service]
+# Reads the payload from the socket until the client half-closes it and writes
+# an SSHSIG signature back. Only the git namespace is ever signed, and the
+# private key never reaches the client.
+ExecStart=/usr/bin/ssh-keygen -q -Y sign -n git -f %d/signing-key
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+LoadCredentialEncrypted=signing-key:/etc/credstore.encrypted/nomad-git-signing
+DynamicUser=yes
+RuntimeMaxSec=30
+LimitCORE=0
+NoNewPrivileges=yes
+PrivateNetwork=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077

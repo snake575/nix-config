@@ -1,0 +1,14 @@
+[Unit]
+Description=Git commit signer for nomad-lab agents
+Documentation=https://github.com/snake575/nix-config/blob/main/docs/nomad-lab-git-signing.md
+
+[Socket]
+# /run is root-owned, so no user process can replace this path.
+ListenStream=/run/nomad-git-sign.sock
+SocketUser=snake575
+SocketMode=0600
+Accept=yes
+MaxConnections=8
+
+[Install]
+WantedBy=sockets.target
