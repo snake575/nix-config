@@ -83,6 +83,9 @@ EOF
             ["curtin", "in-target", "--target=/target", "--", "dracut", "--regenerate-all", "--force"],
             ["curtin", "in-target", "--target=/target", "--", "update-grub"],
             ["curtin", "in-target", "--target=/target", "--", "systemctl", "enable", "fstrim.timer"],
+            # The installer adds the first user to `lxd`. lxd-installer lets that group install
+            # LXD on demand, and LXD access is root. Agents run unattended as that user, so drop it.
+            ["curtin", "in-target", "--target=/target", "--", "apt-get", "purge", "-y", "lxd-installer"],
         ],
     }}
 

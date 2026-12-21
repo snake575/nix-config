@@ -201,6 +201,37 @@ this Ubuntu storage layout, Tailscale authentication, or Hermes runtime data.
 Migrate selected projects and Hermes configuration/data deliberately; do not
 copy temporary installer SSH keys into the installed system.
 
+### Before agents run here
+
+A VM like nomad-lab runs coding agents unattended as the login user, often
+overnight, and they read untrusted input: repositories, web pages and
+dependencies. Treat that user as the trust boundary. Whatever that user can
+reach without the owner present, a misled agent can reach too. These steps
+keep that reach small. Each one exists because the default would quietly
+widen it.
+
+- **No path from the user to root.** Root can read every secret on the VM,
+  including the Git signing key, and this VM can SSH into the owner's MacBook.
+  - The Ubuntu installer puts the first user in `lxd`, and `lxd-installer` lets
+    that group install LXD on demand. LXD access is root. The generated
+    autoinstall purges `lxd-installer`. On a VM installed another way, run
+    `sudo gpasswd -d "$USER" lxd`, then purge or mask `lxd-installer`.
+  - Check for other root-equivalent groups, such as `docker` and `libvirt`.
+  - Don't leave a sudo password anywhere an agent can read it. Steps that need
+    sudo are the owner's, in the owner's own session.
+- **Commits are signed without exposing a key.** Install the
+  [isolated Git signer](nomad-lab-git-signing.md). Load the signing key from
+  1Password, never from the old VM's disk. If the signer is missing, commits
+  should fail rather than go out unsigned.
+- **GitHub over HTTPS, with the narrowest `gh` token that works.** This VM has
+  no SSH key for GitHub, and the owner's personal key is never copied or
+  forwarded here. Log in with
+  `gh auth login -h github.com -p https -s workflow`, and decline uploading an
+  SSH key: that upload adds `admin:public_key`, which would let anyone holding
+  the token add login keys to the account. `repo`, `read:org` and `gist` are
+  gh's fixed minimum. `workflow` is needed because pushes that touch
+  `.github/workflows` go over HTTPS here.
+
 The generated install includes `qemu-guest-agent` so Unraid can communicate
 with the guest. For an earlier VM that shows **Requires guest agent installed**,
 install and start it inside the guest:
