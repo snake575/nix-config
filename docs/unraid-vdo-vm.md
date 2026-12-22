@@ -8,8 +8,7 @@ user environment after Ubuntu is installed.
 **Draft.** Installation, installed-system checks and a cold boot from disk
 succeeded with the ISO attached. Before adopting this as a template, confirm
 a boot without the ISO, run a representative development workload, and
-repeat the bootstrap on a fresh VM. The expansion procedure still needs
-validation. Verify host memory headroom and backups before migration.
+repeat the bootstrap on a fresh VM. Verify host memory headroom and backups before migration.
 
 This recipe targets **Ubuntu Server 26.04, UEFI, and a blank VirtIO disk**.
 Keep that compatibility restriction until another release or layout has been tested.
@@ -288,8 +287,8 @@ To expand later, back up first, grow the stopped VM's raw disk in Unraid, grow
 partition 3, run `pvresize`, then extend the **physical VDO pool**, the public
 root LV, and finally XFS. Inspect actual device sizes at each step. Growing only
 the virtual root does not add backing storage. Neither XFS nor the VDO pool is
-intended to be shrunk by this procedure. A tested expansion command sequence
-is still pending; do not improvise `lvextend -r` across the VDO stack.
+intended to be shrunk by this procedure. This order grew the first VM from 80 to
+300 GiB; do not use `lvextend -r` across the VDO stack.
 
 Once the first VM passes installation, workload, and cold-boot checks, a clean
 powered-off base image can make later VMs easier than repeating installation.
