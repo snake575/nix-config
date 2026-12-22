@@ -76,6 +76,9 @@ VPN connectivity comes from the Windows host through mirrored networking.
 
 SSH authentication and Git signing use Windows tools so both environments share
 credentials. A separate Linux key or agent setup would split that ownership.
+Scripts don't expand the `ssh` alias, so call `ssh.exe` there. A commit that fails
+with `failed to write commit object` usually has a 1Password prompt waiting for the
+owner: ask for approval and leave signing on.
 
 The Windows desktop application owns its WSL agent backend and remote-access
 processes, with dynamically allocated backend ports. Preserve that ownership when
