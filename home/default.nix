@@ -8,6 +8,7 @@
 {
   imports = [
     ./apps/agents.nix
+    ./apps/claude.nix
     ./apps/codex.nix
     ./apps/zsh.nix
     ./apps/git.nix

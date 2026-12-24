@@ -31,7 +31,7 @@ a real launch separately in a disposable agent-browser session by opening
 Close the test session. Recording additionally needs FFmpeg.
 
 Before switching, note the previous generation in `home-manager generations`
-and back up writable Codex settings privately. Stop active writers first.
+and back up writable Codex and Claude Code settings privately. Stop active writers first.
 Home Manager merges the declared preferences on each switch. Other values
 survive, but TOML formatting and comments can change. To undo a switch,
 activate the previous generation and restore the affected settings separately.
